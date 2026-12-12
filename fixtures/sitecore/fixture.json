@@ -15,7 +15,19 @@
       ]
     }
   ],
+  "project": {
+    "next.config.js": "module.exports = {};\n",
+    "package.json": "{\n  \"name\": \"habitat-home\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@sitecore-jss/sitecore-jss-nextjs\": \"^22.0.0\",\n    \"next\": \"^14.2.0\",\n    \"react\": \"^18.3.0\",\n    \"react-dom\": \"^18.3.0\"\n  }\n}\n",
+    "sitecore.json": "{ \"modules\": [\"src/*/*.module.json\"] }\n",
+    "src/assets/main.css": ":root { --brand: #6366f1; }\n",
+    "src/components/Hero.tsx": "export const Hero = (props: Props) => (\n  <section className=\"hero\"><Text field={props.fields.heading} tag=\"h1\" /></section>\n);\n",
+    "src/components/HomePage.tsx": "export default function HomePage() { return null; }\n",
+    "src/components/PromoCard.tsx": "export const PromoCard = (props: Props) => (\n  <div className=\"promo-card\"><RichText field={props.fields.body} /></div>\n);\n"
+  },
   "production": {
     ".next/server/pages/index.html": "<section class=\"hero\"><h1>Habitat Home</h1></section>\n"
+  },
+  "rendered": {
+    "index.html": "<main><section data-aotus-src=\"src/components/Hero.tsx:2:4\" class=\"hero\"><h1 id=\"title\">Habitat Home</h1></section><div id=\"promo\" data-aotus-src=\"src/components/PromoCard.tsx:2:4\" class=\"promo-card\">Shop now</div></main>\n"
   }
 }
