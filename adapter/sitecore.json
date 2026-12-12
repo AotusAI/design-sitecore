@@ -1,0 +1,157 @@
+{
+  "id": "sitecore",
+  "name": "Sitecore (MVC or headless)",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "aspnet-razor",
+    "nextjs",
+    "react-vite",
+    "html-tailwind"
+  ],
+  "description": "Sitecore XP MVC renderings (Razor) and headless JSS / XM Cloud Next.js front ends.",
+  "detect": {
+    "files": [
+      "sitecore.json",
+      "App_Config/Include/**/*.config",
+      "Views/**/*.cshtml",
+      "src/rendering/**",
+      "sitecore.config.{ts,js}"
+    ],
+    "deps": [
+      "@sitecore-jss/sitecore-jss-nextjs",
+      "@sitecore-content-sdk/nextjs"
+    ],
+    "dotnet": [
+      "Sitecore.Kernel",
+      "Sitecore.Mvc",
+      "Sitecore.Nexus"
+    ],
+    "weights": {
+      "file": 0.15,
+      "dep": 0.7
+    }
+  },
+  "devServer": {
+    "command": "npm run start:connected",
+    "url": "http://localhost:3000",
+    "timeoutSec": 240,
+    "alternatives": [
+      {
+        "when": "sitecore.config.{ts,js}",
+        "command": "npm run dev",
+        "url": "http://localhost:3000"
+      },
+      {
+        "when": "docker-compose.yml",
+        "command": "docker compose up -d",
+        "url": "https://cm.localhost"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-babel",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "devtools",
+      "hook": "react-owner"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "Views/**/*.cshtml",
+      "src/components/**/*.{tsx,jsx}",
+      "src/rendering/src/components/**/*.{tsx,jsx}"
+    ],
+    "exclude": [
+      "**/*.test.*"
+    ],
+    "kind": "sitecore-rendering"
+  },
+  "styling": [
+    {
+      "glob": "*.cshtml",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/assets/main.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "sitecore-aotus-source",
+      "description": "Rendering pipeline processor that writes <!-- aotus-src: view:1:1 --> before each MVC view rendering.",
+      "files": [
+        "AotusSourceSitecoreProcessor.cs"
+      ],
+      "install": "razor-tag-helper",
+      "devGuard": "debug compilation and the Development env patch"
+    },
+    {
+      "id": "react-babel",
+      "description": "Babel plugin that adds data-aotus-src=\"file:line:col\" to JSX host elements in dev builds (projects with a babel.config).",
+      "files": [
+        "aotus-source-babel.cjs"
+      ],
+      "install": "babel-plugin",
+      "devGuard": "NODE_ENV is \"development\""
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      ".next/server/**/*.{html,js}",
+      "src/rendering/.next/server/**/*.{html,js}"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/components/{name}Page.tsx",
+    "indexFile": "src/components/HomePage.tsx",
+    "componentFile": "src/components/{name}.tsx",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/assets/fonts.css",
+    "motion": "css",
+    "rules": "Headless: write a JSS component that takes fields from props (Text, RichText, Image helpers) and list the rendering and datasource template the user must create in Sitecore. Pages are assembled in Sitecore Pages from renderings, not routes in code. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "App_Config/Sitecore/**",
+      "message": "Sitecore product config is never edited; patch it in App_Config/Include."
+    },
+    {
+      "glob": "**/sitecore/shell/**",
+      "message": "Sitecore client files are never edited."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited."
+    }
+  ],
+  "editRulesFile": "skills/sitecore-design/SKILL.md"
+}

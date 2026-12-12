@@ -1,0 +1,21 @@
+{
+  "adapter": "sitecore",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/components/Hero.tsx:2"
+        },
+        {
+          "id": "promo",
+          "expect": "src/components/PromoCard.tsx:2"
+        }
+      ]
+    }
+  ],
+  "production": {
+    ".next/server/pages/index.html": "<section class=\"hero\"><h1>Habitat Home</h1></section>\n"
+  }
+}
